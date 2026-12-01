@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { supabase, ShoppingListRecord } from "@/lib/supabase";
 import {
   Plus,
   Trash2,
+  Pencil,
   Calendar,
   ChevronRight,
   ShoppingCart,
@@ -13,6 +15,7 @@ import {
 } from "lucide-react";
 
 export default function MyListsPage() {
+  const router = useRouter();
   const [lists, setLists] = useState<ShoppingListRecord[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -43,12 +46,19 @@ export default function MyListsPage() {
     };
   }, []);
 
+  const handleEditList = (e: React.MouseEvent, listId: string) => {
+    e.preventDefault();
+    e.stopPropagation();
+    router.push(`/lista/${listId}/editar`);
+  };
+
   const handleDelete = async (
     e: React.MouseEvent,
     id: string,
     name: string,
   ) => {
     e.preventDefault();
+    e.stopPropagation();
     if (!confirm(`Deseja realmente excluir "${name}"?`)) return;
 
     setLists((prev) => prev.filter((item) => item.id !== id));
@@ -61,14 +71,14 @@ export default function MyListsPage() {
         <div className="max-w-lg mx-auto flex items-center justify-between">
           <div className="flex items-center gap-2">
             <ShoppingCart className="w-6 h-6" />
-            <h1 className="text-lg font-bold">Lista de Compras</h1>
+            <h1 className="text-lg font-bold">Minhas Listas</h1>
           </div>
           <Link
             href="/"
             className="flex items-center gap-1 bg-white text-emerald-700 hover:bg-emerald-50 px-3 py-1.5 rounded-lg text-sm font-bold shadow-xs transition"
           >
-            <Plus className="w-4 h-4 stroke-[2.5]" />
-            Lista de Compras
+            <Plus className="w-4 h-4" strokeWidth={2.5} />
+            Nova Lista
           </Link>
         </div>
       </header>
@@ -134,9 +144,19 @@ export default function MyListsPage() {
                     <div className="flex items-center gap-1 shrink-0">
                       <button
                         type="button"
+                        onClick={(e) => handleEditList(e, list.id)}
+                        className="p-2 text-slate-400 hover:text-emerald-600 rounded-lg transition"
+                        title="Editar itens da lista"
+                        aria-label={`Editar itens da lista ${list.name}`}
+                      >
+                        <Pencil className="w-4 h-4" />
+                      </button>
+                      <button
+                        type="button"
                         onClick={(e) => handleDelete(e, list.id, list.name)}
                         className="p-2 text-slate-400 hover:text-red-600 rounded-lg transition"
                         title="Excluir lista"
+                        aria-label={`Excluir lista ${list.name}`}
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
