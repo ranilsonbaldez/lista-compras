@@ -105,7 +105,7 @@ export default function HomePage() {
       <header className="sticky top-0 z-20 bg-emerald-600 text-white px-4 py-4 shadow-md flex items-center justify-between">
         <div className="flex items-center gap-2">
           <ShoppingCart className="w-6 h-6" />
-          <h1 className="text-lg font-bold tracking-tight">Nova Lista</h1>
+          <h1 className="text-lg font-bold tracking-tight">Lista de Compras</h1>
         </div>
         <Link
           href="/minhas-listas"

@@ -68,7 +68,7 @@ export default function MyListsPage() {
             className="flex items-center gap-1 bg-white text-emerald-700 hover:bg-emerald-50 px-3 py-1.5 rounded-lg text-sm font-bold shadow-xs transition"
           >
             <Plus className="w-4 h-4 stroke-[2.5]" />
-            Nova Lista
+            Lista de Compras
           </Link>
         </div>
       </header>

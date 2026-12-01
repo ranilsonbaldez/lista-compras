@@ -86,6 +86,8 @@ export const SHOPPING_CATALOG: CategoryCatalog[] = [
     category: "🥩 AÇOUGUE E PEIXARIA",
     items: [
       "Carne bovina (bife)",
+      "Carne bovina (cozidão)",
+      "Carne bovina (chambaril / acém)",
       "Carne moída",
       "Carne de panela",
       "Peito de frango",
