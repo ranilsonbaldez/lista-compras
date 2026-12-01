@@ -240,7 +240,7 @@ function ActiveListContent({ params }: { params: Promise<{ id: string }> }) {
                 >
                   <div className="flex items-center gap-3.5">
                     <div className="w-6 h-6 rounded-md bg-emerald-600 text-white flex items-center justify-center shrink-0">
-                      <Check className="w-4 h-4 stroke-[3]" />
+                      <Check className="w-4 h-4 strokeWidth={3}" />
                     </div>
                     <div>
                       <p className="text-slate-400 line-through text-sm sm:text-base">
