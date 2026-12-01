@@ -61,7 +61,7 @@ export default function MyListsPage() {
         <div className="max-w-lg mx-auto flex items-center justify-between">
           <div className="flex items-center gap-2">
             <ShoppingCart className="w-6 h-6" />
-            <h1 className="text-lg font-bold">Minhas Listas</h1>
+            <h1 className="text-lg font-bold">Lista de Compras</h1>
           </div>
           <Link
             href="/"

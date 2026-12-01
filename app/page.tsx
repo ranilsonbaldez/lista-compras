@@ -225,12 +225,9 @@ export default function HomePage() {
             className="bg-white w-full max-w-md rounded-2xl p-6 shadow-xl space-y-4 animate-in fade-in zoom-in-95 duration-150"
           >
             <h2 className="text-lg font-bold text-slate-800">
-              Nomear Lista de Compras
+              Nome da Lista de Compras
             </h2>
-            <p className="text-sm text-slate-500">
-              Dê um nome para identificar esta compra no seu histórico (ex:
-              Compras Dezembro).
-            </p>
+            <p className="text-sm text-slate-500">Dê um nome para a lista.</p>
             <input
               type="text"
               required

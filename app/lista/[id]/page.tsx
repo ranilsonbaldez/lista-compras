@@ -149,7 +149,7 @@ function ActiveListContent({ params }: { params: Promise<{ id: string }> }) {
             className="flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium shrink-0 transition"
           >
             <Share2 className="w-4 h-4" />
-            {copied ? "Link Copiado!" : "Partilhar"}
+            {copied ? "Link Copiado!" : "Compartilhar"}
           </button>
         </div>
 
